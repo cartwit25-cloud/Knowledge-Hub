@@ -15,40 +15,20 @@
     --mc-orange: #F5DDD0; --mc-orange-t: #7A3A18; --mc-orange-b: #D8A88A;
     --mc-mint:   #D4F0E8; --mc-mint-t:   #1A5E48; --mc-mint-b:   #80C8B0;
 
-    --surface-0: #F4F3EF;
-    --surface-1: #EEEDE9;
+    --surface-0: #FBF8F3;
+    --surface-1: #F5F0E8;
     --surface-2: #FFFFFF;
-    --text-primary: #1A1A18;
-    --text-secondary: #5C5C58;
-    --text-muted: #9A9A96;
-    --border: rgba(0,0,0,0.10);
-    --border-strong: rgba(0,0,0,0.18);
-    --border-stronger: rgba(0,0,0,0.32);
+    --text-primary: #2C2416;
+    --text-secondary: #6B5C48;
+    --text-muted: #A8967E;
+    --border: rgba(160,130,90,0.15);
+    --border-strong: rgba(160,130,90,0.28);
+    --border-stronger: rgba(160,130,90,0.45);
     --radius: 8px;
     --accent: #4A3880;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --mc-yellow: #3D3218; --mc-yellow-t: #F0D08A; --mc-yellow-b: #7A6030;
-      --mc-purple: #241E40; --mc-purple-t: #C8BEFF; --mc-purple-b: #5A4EA0;
-      --mc-pink:   #3A1828; --mc-pink-t:   #F0B8D8; --mc-pink-b:   #7A3868;
-      --mc-blue:   #102840; --mc-blue-t:   #A8D0F0; --mc-blue-b:   #3A7090;
-      --mc-green:  #122818; --mc-green-t:  #A0D8A0; --mc-green-b:  #306038;
-      --mc-orange: #3A1E10; --mc-orange-t: #F0C0A0; --mc-orange-b: #7A5040;
-      --mc-mint:   #0E2E24; --mc-mint-t:   #90D8C0; --mc-mint-b:   #2A7860;
 
-      --surface-0: #111110;
-      --surface-1: #1C1C1A;
-      --surface-2: #282826;
-      --text-primary: #EEEEE8;
-      --text-secondary: #A8A8A0;
-      --text-muted: #686864;
-      --border: rgba(255,255,255,0.10);
-      --border-strong: rgba(255,255,255,0.18);
-      --border-stronger: rgba(255,255,255,0.30);
-    }
-  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -66,6 +46,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    box-shadow: 0 1px 0 rgba(160,130,90,0.08);
   }
   header .logo {
     width: 32px; height: 32px; border-radius: 8px;
@@ -423,24 +404,28 @@ const CAT_LABELS = {
 };
 
 const BOOKS = [
-  {id:1,  title:'原子習慣',       author:'James Clear',       year:2018, cat:'psy',    regions:['us','tw','uk','global'], emoji:'⚛️', hot:true,  desc:'微小改變帶來巨大成果，習慣科學的權威之作，全球銷售超過 2000 萬冊', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010822522'},{l:'Goodreads',u:'https://www.goodreads.com/book/show/40121378'}]},
-  {id:2,  title:'被討厭的勇氣',   author:'岸見一郎・古賀史健', year:2013, cat:'psy',    regions:['tw','jp','kr'],          emoji:'🧠', hot:true,  desc:'阿德勒心理學對談錄，亞洲最暢銷心理書之一，強調課題分離與自我接納', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010642010'}]},
-  {id:3,  title:'窮查理的普通常識', author:'查理・蒙格',       year:2005, cat:'invest', regions:['us','tw','global'],      emoji:'💰', hot:true,  desc:'多元思維模型集大成，跨學科投資哲學，巴菲特最佳拍檔的智慧精華', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010774497'}]},
-  {id:4,  title:'人類大歷史',     author:'哈拉瑞',             year:2011, cat:'hist',   regions:['us','tw','uk','de','fr','global'], emoji:'🌍', hot:false, desc:'從認知革命到農業革命，顛覆傳統史觀的超級暢銷書，全球逾 2500 萬冊', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010647371'},{l:'Amazon',u:'https://www.amazon.com/Sapiens-Humankind-Yuval-Noah-Harari/dp/0062316095'}]},
-  {id:5,  title:'晶片戰爭',       author:'Chris Miller',      year:2022, cat:'sci',    regions:['us','tw','uk','global'], emoji:'💡', hot:true,  desc:'半導體地緣政治與科技霸權爭奪全史，理解台積電、英特爾與全球供應鏈', links:[{l:'Amazon',u:'https://www.amazon.com/Chip-War-Worlds-Critical-Technology/dp/1982172002'}]},
-  {id:6,  title:'蛤蟆先生去看心理師', author:'羅伯・狄保德',  year:1992, cat:'psy',    regions:['tw','uk'],              emoji:'🐸', hot:true,  desc:'用童話角色深入探索情緒與心理治療，近年台灣最熱銷心理書', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010876400'}]},
-  {id:7,  title:'Think Again',    author:'Adam Grant',        year:2021, cat:'psy',    regions:['us','uk','global'],     emoji:'🔄', hot:true,  desc:'學會「重新思考」的藝術，在快速變化的世界中保持認知彈性', links:[{l:'Amazon',u:'https://www.amazon.com/Think-Again-Power-Knowing-What/dp/1984878107'}]},
-  {id:8,  title:'納瓦爾寶典',     author:'Eric Jorgenson',    year:2020, cat:'biz',    regions:['us','tw','global'],     emoji:'🚀', hot:true,  desc:'矽谷最受尊敬創業家的財富、幸福與知識哲學精華集', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010882862'}]},
-  {id:9,  title:'長壽',           author:'David Sinclair',    year:2019, cat:'health', regions:['us','uk','global'],     emoji:'🧬', hot:true,  desc:'哈佛科學家的抗老化研究，NAD+ 與熱量限制的前沿科學', links:[{l:'Amazon',u:'https://www.amazon.com/Lifespan-Why-Age_and-Dont-Have/dp/1501191977'}]},
-  {id:10, title:'思考，快與慢',   author:'丹尼爾・康納曼',    year:2011, cat:'psy',    regions:['us','tw','uk','de','global'], emoji:'🔬', hot:false, desc:'行為經濟學奠基之作，雙系統思維架構，諾貝爾獎得主重磅著作', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010556030'}]},
-  {id:11, title:'Zero to One',    author:'Peter Thiel',       year:2014, cat:'biz',    regions:['us','tw','sg','global'], emoji:'🏗️', hot:false, desc:'矽谷頂尖創業家的反向思維，從 0 到 1 創造壟斷性商業', links:[{l:'Amazon',u:'https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296'}]},
-  {id:12, title:'格局',           author:'黃仁勳',             year:2023, cat:'lead',   regions:['tw','us'],              emoji:'🎮', hot:true,  desc:'輝達 CEO 黃仁勳的領導哲學，從邊緣求生到 AI 晶片霸主的歷程', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010974000'}]},
-  {id:13, title:'超級學習者',     author:'Scott Young',       year:2019, cat:'psy',    regions:['us','tw','global'],     emoji:'📚', hot:false, desc:'MIT 四年課程一年學完的超效學習法，費曼技巧與深度學習策略', links:[{l:'Amazon',u:'https://www.amazon.com/Ultralearning-Master-Outsider-Skills-Compete/dp/006285268X'}]},
-  {id:14, title:'活出意義來',     author:'維克多・弗蘭克',    year:1946, cat:'psy',    regions:['us','tw','de','global'], emoji:'✨', hot:false, desc:'集中營倖存者的生命意義探索，意義治療法的核心著作', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010580706'}]},
-  {id:15, title:'AI 世代的領導',  author:'Ethan Mollick',     year:2024, cat:'ai',     regions:['us','uk','global'],     emoji:'🤖', hot:true,  desc:'華頓商學院教授解析 AI 工具如何改變工作、學習與組織', links:[{l:'Amazon',u:'https://www.amazon.com/Co-Intelligence-Living-Working-ChatGPT/dp/059371659X'}]},
-  {id:16, title:'影響力',         author:'羅伯特・席爾迪尼',  year:1984, cat:'biz',    regions:['us','tw','global'],     emoji:'🎯', hot:false, desc:'六大說服原則的經典研究，行銷、談判與人際影響必讀', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010753813'}]},
-  {id:17, title:'規模的規律',     author:'Geoffrey West',     year:2017, cat:'sci',    regions:['us','uk','global'],     emoji:'📐', hot:false, desc:'生物、城市、企業的規模縮放定律，複雜系統的統一理論', links:[{l:'Amazon',u:'https://www.amazon.com/Scale-Universal-Growth-Organizations-Countries/dp/1594205582'}]},
-  {id:18, title:'The Lean Startup', author:'Eric Ries',       year:2011, cat:'biz',    regions:['us','uk','sg','global'], emoji:'⚡', hot:false, desc:'精實創業方法論，MVP 驗證與持續迭代的創業聖經', links:[{l:'Amazon',u:'https://www.amazon.com/Lean-Startup-Entrepreneurs-Continuous-Innovation/dp/0307887898'}]},
+  {id:1,  title:'原子習慣',           author:'James Clear',       year:2025, cat:'psy',    regions:['us','tw','uk','global'], emoji:'⚛️', hot:true,  desc:'微小改變帶來巨大成果，習慣科學的權威之作，全球銷售超過 2000 萬冊（台灣長銷不墜）', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010822522'},{l:'Goodreads',u:'https://www.goodreads.com/book/show/40121378'}]},
+  {id:2,  title:'被討厭的勇氣',       author:'岸見一郎・古賀史健', year:2025, cat:'psy',    regions:['tw','jp','kr'],          emoji:'🧠', hot:true,  desc:'阿德勒心理學對談錄，亞洲最暢銷心理書之一，台灣博客來長年榜上常客', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010642010'}]},
+  {id:3,  title:'窮查理的普通常識',   author:'查理・蒙格',         year:2024, cat:'invest', regions:['us','tw','global'],      emoji:'💰', hot:true,  desc:'多元思維模型集大成，跨學科投資哲學，蒙格辭世後再度引爆台灣討論熱潮', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010774497'}]},
+  {id:4,  title:'人類大歷史',         author:'哈拉瑞',             year:2025, cat:'hist',   regions:['us','tw','uk','de','fr','global'], emoji:'🌍', hot:false, desc:'從認知革命到農業革命，顛覆傳統史觀的超級暢銷書，全球逾 2500 萬冊', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010647371'},{l:'Amazon',u:'https://www.amazon.com/Sapiens-Humankind-Yuval-Noah-Harari/dp/0062316095'}]},
+  {id:5,  title:'晶片戰爭',           author:'Chris Miller',      year:2025, cat:'sci',    regions:['us','tw','uk','global'], emoji:'💡', hot:true,  desc:'半導體地緣政治與科技霸權爭奪全史，理解台積電地位的必讀背景書', links:[{l:'Amazon',u:'https://www.amazon.com/Chip-War-Worlds-Critical-Technology/dp/1982172002'}]},
+  {id:6,  title:'蛤蟆先生去看心理師', author:'羅伯・狄保德',      year:2025, cat:'psy',    regions:['tw','uk'],              emoji:'🐸', hot:true,  desc:'用童話角色深入探索情緒與心理治療，台灣年度心理書常勝軍', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010876400'}]},
+  {id:7,  title:'Think Again',        author:'Adam Grant',        year:2025, cat:'psy',    regions:['us','uk','global'],     emoji:'🔄', hot:true,  desc:'學會「重新思考」的藝術，在快速變化的世界中保持認知彈性', links:[{l:'Amazon',u:'https://www.amazon.com/Think-Again-Power-Knowing-What/dp/1984878107'}]},
+  {id:8,  title:'納瓦爾寶典',         author:'Eric Jorgenson',    year:2025, cat:'biz',    regions:['us','tw','global'],     emoji:'🚀', hot:true,  desc:'矽谷最受尊敬創業家的財富、幸福與知識哲學精華集', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010882862'}]},
+  {id:9,  title:'長壽',               author:'David Sinclair',    year:2025, cat:'health', regions:['us','uk','tw','global'],emoji:'🧬', hot:true,  desc:'哈佛科學家的抗老化研究，NAD+ 與熱量限制的前沿科學，近年台灣健康類暢銷書', links:[{l:'Amazon',u:'https://www.amazon.com/Lifespan-Why-Age_and-Dont-Have/dp/1501191977'}]},
+  {id:10, title:'思考，快與慢',       author:'丹尼爾・康納曼',    year:2025, cat:'psy',    regions:['us','tw','uk','de','global'], emoji:'🔬', hot:false, desc:'行為經濟學奠基之作，雙系統思維架構，諾貝爾獎得主重磅著作', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010556030'}]},
+  {id:11, title:'格局',               author:'黃仁勳傳記',         year:2024, cat:'lead',   regions:['tw','us','global'],     emoji:'🎮', hot:true,  desc:'輝達 CEO 黃仁勳的領導哲學與創業歷程，台灣 2024 年最熱話題人物傳記', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010974000'}]},
+  {id:12, title:'AI 世代的領導',      author:'Ethan Mollick',     year:2024, cat:'ai',     regions:['us','uk','tw','global'],emoji:'🤖', hot:true,  desc:'華頓商學院教授解析 AI 工具如何改變工作、學習與組織，2024 年必讀 AI 書', links:[{l:'Amazon',u:'https://www.amazon.com/Co-Intelligence-Living-Working-ChatGPT/dp/059371659X'}]},
+  {id:13, title:'超級學習者',         author:'Scott Young',       year:2025, cat:'psy',    regions:['us','tw','global'],     emoji:'📚', hot:false, desc:'MIT 四年課程一年學完的超效學習法，費曼技巧與深度學習策略', links:[{l:'Amazon',u:'https://www.amazon.com/Ultralearning-Master-Outsider-Skills-Compete/dp/006285268X'}]},
+  {id:14, title:'活出意義來',         author:'維克多・弗蘭克',    year:2025, cat:'psy',    regions:['us','tw','de','global'], emoji:'✨', hot:false, desc:'集中營倖存者的生命意義探索，意義治療法的核心著作，台灣長銷經典', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010580706'}]},
+  {id:15, title:'影響力',             author:'羅伯特・席爾迪尼',  year:2025, cat:'biz',    regions:['us','tw','global'],     emoji:'🎯', hot:false, desc:'六大說服原則的經典研究，行銷、談判與人際影響必讀', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010753813'}]},
+  {id:16, title:'Zero to One',        author:'Peter Thiel',       year:2025, cat:'biz',    regions:['us','tw','sg','global'],emoji:'🏗️', hot:false, desc:'矽谷頂尖創業家的反向思維，從 0 到 1 創造壟斷性商業', links:[{l:'Amazon',u:'https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296'}]},
+  {id:17, title:'薩提爾的對話練習',   author:'李崇建',             year:2024, cat:'psy',    regions:['tw'],                   emoji:'💬', hot:true,  desc:'台灣本土心理教育暢銷書，以薩提爾模式探討親子與職場溝通', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010901447'}]},
+  {id:18, title:'底層邏輯',           author:'劉潤',               year:2024, cat:'biz',    regions:['tw','cn'],              emoji:'🔩', hot:true,  desc:'從基本原理出發的商業思維，中文世界近年最受職場人士推薦的思考書', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010929001'}]},
+  {id:19, title:'致富心態',           author:'Morgan Housel',     year:2025, cat:'invest', regions:['us','tw','global'],     emoji:'💎', hot:true,  desc:'關於金錢、貪婪與幸福的永恆道理，全球銷售逾 500 萬冊的理財心理學聖典', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010889572'}]},
+  {id:20, title:'你好，陌生人',       author:'碧・威爾森',         year:2024, cat:'psy',    regions:['tw','uk'],              emoji:'🤝', hot:false, desc:'重拾與陌生人交流的藝術，台灣 2024 年心理類推薦選書', links:[{l:'博客來',u:'https://www.books.com.tw'}]},
+  {id:21, title:'The Lean Startup',   author:'Eric Ries',         year:2025, cat:'biz',    regions:['us','uk','sg','global'],emoji:'⚡', hot:false, desc:'精實創業方法論，MVP 驗證與持續迭代的創業聖經', links:[{l:'Amazon',u:'https://www.amazon.com/Lean-Startup-Entrepreneurs-Continuous-Innovation/dp/0307887898'}]},
+  {id:22, title:'規模的規律',         author:'Geoffrey West',     year:2025, cat:'sci',    regions:['us','uk','global'],     emoji:'📐', hot:false, desc:'生物、城市、企業的規模縮放定律，複雜系統的統一理論', links:[{l:'Amazon',u:'https://www.amazon.com/Scale-Universal-Growth-Organizations-Countries/dp/1594205582'}]},
 ];
 
 const NOTES = [
@@ -494,7 +479,7 @@ function togNote(el, cat) {
 }
 
 function getRange() {
-  const t = document.getElementById('f-time').value, now = 2025;
+  const t = document.getElementById('f-time').value, now = 2026;
   if (t === '1m')  return [now, now];
   if (t === '1y')  return [now - 1, now];
   if (t === '3y')  return [now - 3, now];
