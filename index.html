@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知識書籍探索工具</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --mc-yellow: #F5E6C8; --mc-yellow-t: #8A6C2A; --mc-yellow-b: #D4B97A;
+    --mc-purple: #E8E3F5; --mc-purple-t: #4A3880; --mc-purple-b: #B8AEDE;
+    --mc-pink:   #F5E3EE; --mc-pink-t:   #8A3060; --mc-pink-b:   #DBA8C8;
+    --mc-blue:   #D8EAF5; --mc-blue-t:   #1E5480; --mc-blue-b:   #8BBDD8;
+    --mc-green:  #D8EDD8; --mc-green-t:  #2A6030; --mc-green-b:  #90C890;
+    --mc-orange: #F5DDD0; --mc-orange-t: #7A3A18; --mc-orange-b: #D8A88A;
+    --mc-mint:   #D4F0E8; --mc-mint-t:   #1A5E48; --mc-mint-b:   #80C8B0;
+
+    --surface-0: #F4F3EF;
+    --surface-1: #EEEDE9;
+    --surface-2: #FFFFFF;
+    --text-primary: #1A1A18;
+    --text-secondary: #5C5C58;
+    --text-muted: #9A9A96;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.18);
+    --border-stronger: rgba(0,0,0,0.32);
+    --radius: 8px;
+    --accent: #4A3880;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --mc-yellow: #3D3218; --mc-yellow-t: #F0D08A; --mc-yellow-b: #7A6030;
+      --mc-purple: #241E40; --mc-purple-t: #C8BEFF; --mc-purple-b: #5A4EA0;
+      --mc-pink:   #3A1828; --mc-pink-t:   #F0B8D8; --mc-pink-b:   #7A3868;
+      --mc-blue:   #102840; --mc-blue-t:   #A8D0F0; --mc-blue-b:   #3A7090;
+      --mc-green:  #122818; --mc-green-t:  #A0D8A0; --mc-green-b:  #306038;
+      --mc-orange: #3A1E10; --mc-orange-t: #F0C0A0; --mc-orange-b: #7A5040;
+      --mc-mint:   #0E2E24; --mc-mint-t:   #90D8C0; --mc-mint-b:   #2A7860;
+
+      --surface-0: #111110;
+      --surface-1: #1C1C1A;
+      --surface-2: #282826;
+      --text-primary: #EEEEE8;
+      --text-secondary: #A8A8A0;
+      --text-muted: #686864;
+      --border: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.18);
+      --border-stronger: rgba(255,255,255,0.30);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+    background: var(--surface-0);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--surface-2);
+    border-bottom: 0.5px solid var(--border-strong);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header .logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--mc-purple); border: 0.5px solid var(--mc-purple-b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  header h1 { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+  header p  { font-size: 12px; color: var(--text-muted); }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem; }
+
+  .tabs {
+    display: flex; gap: 5px; margin-bottom: 1.25rem; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 6px 14px; border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius); font-size: 13px; cursor: pointer;
+    background: transparent; color: var(--text-secondary);
+    transition: all .15s;
+  }
+  .tab:hover { background: var(--surface-1); }
+  .tab.active {
+    background: var(--mc-purple); color: var(--mc-purple-t);
+    border-color: var(--mc-purple-b); font-weight: 500;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .col { flex: 1; min-width: 120px; }
+  label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 3px; }
+
+  select, input[type=number], input[type=text] {
+    width: 100%; font-size: 13px; padding: 7px 10px;
+    border: 0.5px solid var(--border-strong); border-radius: var(--radius);
+    background: var(--surface-2); color: var(--text-primary);
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--mc-purple-b); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .tag {
+    padding: 4px 12px; border: 0.5px solid var(--border);
+    border-radius: 99px; font-size: 12px; cursor: pointer;
+    color: var(--text-secondary); background: transparent; transition: all .15s;
+  }
+  .tag:hover { border-color: var(--border-strong); }
+  .tag.sel { font-weight: 500; }
+  .t-all.sel  { background: var(--mc-purple); color: var(--mc-purple-t); border-color: var(--mc-purple-b); }
+  .t-biz.sel  { background: var(--mc-yellow); color: var(--mc-yellow-t); border-color: var(--mc-yellow-b); }
+  .t-sci.sel  { background: var(--mc-blue);   color: var(--mc-blue-t);   border-color: var(--mc-blue-b); }
+  .t-psy.sel  { background: var(--mc-pink);   color: var(--mc-pink-t);   border-color: var(--mc-pink-b); }
+  .t-hist.sel { background: var(--mc-orange); color: var(--mc-orange-t); border-color: var(--mc-orange-b); }
+  .t-health.sel { background: var(--mc-mint); color: var(--mc-mint-t);   border-color: var(--mc-mint-b); }
+  .t-ai.sel   { background: var(--mc-blue);   color: var(--mc-blue-t);   border-color: var(--mc-blue-b); }
+  .t-invest.sel { background: var(--mc-green); color: var(--mc-green-t); border-color: var(--mc-green-b); }
+  .t-lead.sel { background: var(--mc-yellow); color: var(--mc-yellow-t); border-color: var(--mc-yellow-b); }
+
+  .btn-go {
+    width: 100%; padding: 9px; font-size: 13px; font-weight: 500;
+    border: 0.5px solid var(--mc-purple-b); border-radius: var(--radius);
+    background: var(--mc-purple); cursor: pointer; color: var(--mc-purple-t);
+    margin-bottom: 4px;
+  }
+  .btn-go:hover { filter: brightness(.96); }
+
+  #custom-yr { display: none; margin-bottom: 8px; }
+
+  .count-bar { font-size: 12px; color: var(--text-muted); margin: 8px 0 4px; }
+
+  .results { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+
+  .card {
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 13px 15px;
+  }
+  .card:hover { border-color: var(--border-strong); }
+
+  .brow { display: flex; gap: 12px; }
+  .cover {
+    width: 46px; min-width: 46px; height: 62px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; border: 0.5px solid var(--border);
+  }
+  .binfo { flex: 1; min-width: 0; }
+  .btitle { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .bauth  { font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+  .bdesc  { font-size: 12px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 6px; }
+  .bmeta  { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge  {
+    font-size: 11px; padding: 2px 9px; border-radius: 99px;
+    border: 0.5px solid; white-space: nowrap;
+  }
+  .b-hot  { background: var(--mc-orange); color: var(--mc-orange-t); border-color: var(--mc-orange-b); }
+  .b-reg  { background: var(--mc-blue);   color: var(--mc-blue-t);   border-color: var(--mc-blue-b); }
+  .b-yr   { background: var(--mc-green);  color: var(--mc-green-t);  border-color: var(--mc-green-b); }
+
+  .lnkrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; align-items: center; }
+  .lnk {
+    font-size: 12px; color: var(--mc-purple-t); background: none;
+    border: none; cursor: pointer; padding: 0; text-decoration: none;
+  }
+  .lnk:hover { text-decoration: underline; }
+
+  .ncard {
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 13px 15px;
+  }
+  .ncard:hover { border-color: var(--border-strong); }
+  .ntop { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .av {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; min-width: 34px;
+    border: 0.5px solid transparent;
+  }
+  .cname { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .cmeta { font-size: 11px; color: var(--text-muted); display: flex; gap: 5px; flex-wrap: wrap; margin-top: 1px; }
+  .ptype { padding: 1px 6px; border-radius: 99px; border: 0.5px solid var(--border); }
+  .ntitle { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--text-primary); }
+  .nsnip  { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 6px; }
+  .nsrc   { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+  .sp-btn {
+    font-size: 12px; color: var(--mc-purple-t); background: none;
+    border: none; cursor: pointer; padding: 2px 0;
+  }
+  .sp-btn:hover { text-decoration: underline; }
+
+  .ai-box {
+    background: var(--mc-purple); border: 0.5px solid var(--mc-purple-b);
+    border-radius: var(--radius); padding: 12px 14px; margin-top: 8px;
+  }
+  .ai-label { font-size: 11px; color: var(--mc-purple-t); font-weight: 500; margin-bottom: 6px; }
+  .ai-text  { font-size: 13px; color: var(--text-primary); line-height: 1.7; white-space: pre-wrap; }
+
+  .quick-tags .tag { background: var(--surface-1); }
+  .quick-tags .tag:hover { background: var(--mc-purple); color: var(--mc-purple-t); border-color: var(--mc-purple-b); }
+
+  .empty { text-align: center; padding: 2.5rem; color: var(--text-muted); font-size: 13px; }
+  .empty i { font-size: 28px; display: block; margin-bottom: 8px; }
+
+  .saved-badge {
+    font-size: 10px; background: var(--mc-pink); color: var(--mc-pink-t);
+    padding: 1px 5px; border-radius: 99px; margin-left: 3px;
+  }
+
+  .section-hint { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.6; }
+
+  footer {
+    text-align: center; padding: 2rem 1rem;
+    font-size: 12px; color: var(--text-muted);
+    border-top: 0.5px solid var(--border); margin-top: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    .tabs { gap: 4px; }
+    .tab  { padding: 5px 10px; font-size: 12px; }
+    .row  { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📚</div>
+  <div>
+    <h1>知識書籍探索工具</h1>
+    <p>熱門書單・創作者筆記・AI 書摘，免費無需登入</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="sw('books',this)"><i class="ti ti-book"></i> 熱門書籍</button>
+    <button class="tab" onclick="sw('notes',this)"><i class="ti ti-pencil"></i> 創作者筆記</button>
+    <button class="tab" onclick="sw('ai',this)"><i class="ti ti-sparkles"></i> AI 書摘</button>
+    <button class="tab" onclick="sw('saved',this)"><i class="ti ti-bookmark"></i> 我的書單 <span class="saved-badge" id="saved-count">0</span></button>
+  </div>
+
+  <!-- 熱門書籍 -->
+  <div class="tab-panel active" id="tab-books">
+    <div class="row">
+      <div class="col">
+        <label>地區</label>
+        <select id="f-region">
+          <option value="all">全部地區</option>
+          <optgroup label="亞洲">
+            <option value="tw">台灣</option>
+            <option value="jp">日本</option>
+            <option value="kr">韓國</option>
+            <option value="cn">中國</option>
+            <option value="sg">新加坡</option>
+            <option value="in">印度</option>
+          </optgroup>
+          <optgroup label="歐美">
+            <option value="us">美國</option>
+            <option value="uk">英國</option>
+            <option value="de">德國</option>
+            <option value="fr">法國</option>
+          </optgroup>
+          <optgroup label="其他">
+            <option value="global">全球榜</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="col">
+        <label>時間範圍</label>
+        <select id="f-time" onchange="toggleYr()">
+          <option value="1m">近一個月</option>
+          <option value="1y">近一年</option>
+          <option value="3y">近三年</option>
+          <option value="5y">近五年</option>
+          <option value="10y">近十年</option>
+          <option value="all">不限時間</option>
+          <option value="custom">自訂年份</option>
+        </select>
+      </div>
+    </div>
+    <div id="custom-yr">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="number" id="y-from" placeholder="起始年，如 2010" min="1950" max="2025">
+        <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">至</span>
+        <input type="number" id="y-to"   placeholder="結束年，如 2024" min="1950" max="2025">
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="margin-bottom:5px">主題分類</label>
+      <div class="tag-row" id="cat-tags">
+        <button class="tag t-all sel" onclick="togCat(this,'all')">全部</button>
+        <button class="tag t-biz"    onclick="togCat(this,'biz')">商業財經</button>
+        <button class="tag t-sci"    onclick="togCat(this,'sci')">科學科技</button>
+        <button class="tag t-psy"    onclick="togCat(this,'psy')">心理成長</button>
+        <button class="tag t-hist"   onclick="togCat(this,'hist')">歷史人文</button>
+        <button class="tag t-health" onclick="togCat(this,'health')">健康醫學</button>
+        <button class="tag t-ai"     onclick="togCat(this,'ai')">AI 未來</button>
+        <button class="tag t-invest" onclick="togCat(this,'invest')">投資理財</button>
+        <button class="tag t-lead"   onclick="togCat(this,'lead')">領導管理</button>
+      </div>
+    </div>
+    <button class="btn-go" onclick="searchBooks()"><i class="ti ti-search"></i> 搜尋熱門書籍</button>
+    <div class="count-bar" id="book-count"></div>
+    <div class="results" id="book-results"></div>
+  </div>
+
+  <!-- 創作者筆記 -->
+  <div class="tab-panel" id="tab-notes">
+    <div class="row">
+      <div class="col">
+        <label>類型</label>
+        <select id="f-ntype">
+          <option value="all">全部類型</option>
+          <option value="yt">YouTube</option>
+          <option value="pod">Podcast</option>
+          <option value="blog">部落格 / 電子報</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>語言</label>
+        <select id="f-lang">
+          <option value="all">全部</option>
+          <option value="zh">中文</option>
+          <option value="en">英文</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="margin-bottom:5px">主題</label>
+      <div class="tag-row" id="note-tags">
+        <button class="tag t-all sel"  onclick="togNote(this,'all')">全部</button>
+        <button class="tag t-biz"      onclick="togNote(this,'biz')">商業財經</button>
+        <button class="tag t-psy"      onclick="togNote(this,'psy')">心理成長</button>
+        <button class="tag t-ai"       onclick="togNote(this,'ai')">AI 科技</button>
+        <button class="tag t-hist"     onclick="togNote(this,'hist')">歷史人文</button>
+        <button class="tag t-health"   onclick="togNote(this,'health')">健康醫學</button>
+        <button class="tag t-invest"   onclick="togNote(this,'invest')">投資理財</button>
+      </div>
+    </div>
+    <button class="btn-go" onclick="loadNotes()"><i class="ti ti-search"></i> 搜尋創作者筆記</button>
+    <div class="count-bar" id="note-count"></div>
+    <div class="results" id="note-results"></div>
+  </div>
+
+  <!-- AI 書摘 -->
+  <div class="tab-panel" id="tab-ai">
+    <p class="section-hint">輸入任意書名，由 AI 即時生成核心概念、5 大重點、適合讀者、延伸書單。<br>完全免費，無需 API Key 或登入。</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="ai-book-input" placeholder="輸入書名，如《原子習慣》或 Atomic Habits" style="flex:1">
+      <button class="btn-go" style="width:auto;padding:9px 16px;margin-bottom:0;white-space:nowrap" onclick="doAiSummary()">
+        <i class="ti ti-sparkles"></i> 生成書摘
+      </button>
+    </div>
+    <div id="ai-output"></div>
+    <div style="margin-top:14px;border-top:0.5px solid var(--border);padding-top:12px">
+      <label style="margin-bottom:6px">快速書摘</label>
+      <div class="tag-row quick-tags">
+        <button class="tag" onclick="quickBook('原子習慣')">原子習慣</button>
+        <button class="tag" onclick="quickBook('被討厭的勇氣')">被討厭的勇氣</button>
+        <button class="tag" onclick="quickBook('窮查理的普通常識')">窮查理的普通常識</button>
+        <button class="tag" onclick="quickBook('人類大歷史')">人類大歷史</button>
+        <button class="tag" onclick="quickBook('晶片戰爭')">晶片戰爭</button>
+        <button class="tag" onclick="quickBook('納瓦爾寶典')">納瓦爾寶典</button>
+        <button class="tag" onclick="quickBook('長壽')">長壽</button>
+        <button class="tag" onclick="quickBook('思考，快與慢')">思考，快與慢</button>
+        <button class="tag" onclick="quickBook('活出意義來')">活出意義來</button>
+        <button class="tag" onclick="quickBook('格局')">格局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的書單 -->
+  <div class="tab-panel" id="tab-saved">
+    <p class="section-hint">點擊書籍卡片上的書籤圖示即可收藏，重新整理頁面後會保留（儲存於瀏覽器本機）。</p>
+    <div class="results" id="saved-results">
+      <div class="empty"><i class="ti ti-bookmark"></i>尚未收藏任何書籍</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  知識書籍探索工具・由 Claude AI 協助建立・資料僅供參考，書籍連結指向各原始書店
+</footer>
+
+<script>
+const MC = {
+  psy:    { bg:'var(--mc-pink)',   tc:'var(--mc-pink-t)',   bc:'var(--mc-pink-b)' },
+  biz:    { bg:'var(--mc-yellow)', tc:'var(--mc-yellow-t)', bc:'var(--mc-yellow-b)' },
+  sci:    { bg:'var(--mc-blue)',   tc:'var(--mc-blue-t)',   bc:'var(--mc-blue-b)' },
+  hist:   { bg:'var(--mc-orange)', tc:'var(--mc-orange-t)', bc:'var(--mc-orange-b)' },
+  health: { bg:'var(--mc-mint)',   tc:'var(--mc-mint-t)',   bc:'var(--mc-mint-b)' },
+  ai:     { bg:'var(--mc-purple)', tc:'var(--mc-purple-t)', bc:'var(--mc-purple-b)' },
+  invest: { bg:'var(--mc-green)',  tc:'var(--mc-green-t)',  bc:'var(--mc-green-b)' },
+  lead:   { bg:'var(--mc-yellow)', tc:'var(--mc-yellow-t)', bc:'var(--mc-yellow-b)' },
+};
+const CREATOR_MC = [
+  { bg:'var(--mc-blue)',   tc:'var(--mc-blue-t)',   bc:'var(--mc-blue-b)' },
+  { bg:'var(--mc-green)',  tc:'var(--mc-green-t)',  bc:'var(--mc-green-b)' },
+  { bg:'var(--mc-pink)',   tc:'var(--mc-pink-t)',   bc:'var(--mc-pink-b)' },
+  { bg:'var(--mc-purple)', tc:'var(--mc-purple-t)', bc:'var(--mc-purple-b)' },
+  { bg:'var(--mc-yellow)', tc:'var(--mc-yellow-t)', bc:'var(--mc-yellow-b)' },
+  { bg:'var(--mc-orange)', tc:'var(--mc-orange-t)', bc:'var(--mc-orange-b)' },
+  { bg:'var(--mc-mint)',   tc:'var(--mc-mint-t)',   bc:'var(--mc-mint-b)' },
+];
+const REGION_NAMES = {
+  all:'全部', tw:'台灣', jp:'日本', kr:'韓國', cn:'中國',
+  sg:'新加坡', in:'印度', us:'美國', uk:'英國', de:'德國', fr:'法國', global:'全球榜'
+};
+const CAT_LABELS = {
+  psy:'心理', biz:'商業', sci:'科技', hist:'歷史',
+  health:'健康', ai:'AI', invest:'投資', lead:'管理'
+};
+
+const BOOKS = [
+  {id:1,  title:'原子習慣',       author:'James Clear',       year:2018, cat:'psy',    regions:['us','tw','uk','global'], emoji:'⚛️', hot:true,  desc:'微小改變帶來巨大成果，習慣科學的權威之作，全球銷售超過 2000 萬冊', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010822522'},{l:'Goodreads',u:'https://www.goodreads.com/book/show/40121378'}]},
+  {id:2,  title:'被討厭的勇氣',   author:'岸見一郎・古賀史健', year:2013, cat:'psy',    regions:['tw','jp','kr'],          emoji:'🧠', hot:true,  desc:'阿德勒心理學對談錄，亞洲最暢銷心理書之一，強調課題分離與自我接納', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010642010'}]},
+  {id:3,  title:'窮查理的普通常識', author:'查理・蒙格',       year:2005, cat:'invest', regions:['us','tw','global'],      emoji:'💰', hot:true,  desc:'多元思維模型集大成，跨學科投資哲學，巴菲特最佳拍檔的智慧精華', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010774497'}]},
+  {id:4,  title:'人類大歷史',     author:'哈拉瑞',             year:2011, cat:'hist',   regions:['us','tw','uk','de','fr','global'], emoji:'🌍', hot:false, desc:'從認知革命到農業革命，顛覆傳統史觀的超級暢銷書，全球逾 2500 萬冊', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010647371'},{l:'Amazon',u:'https://www.amazon.com/Sapiens-Humankind-Yuval-Noah-Harari/dp/0062316095'}]},
+  {id:5,  title:'晶片戰爭',       author:'Chris Miller',      year:2022, cat:'sci',    regions:['us','tw','uk','global'], emoji:'💡', hot:true,  desc:'半導體地緣政治與科技霸權爭奪全史，理解台積電、英特爾與全球供應鏈', links:[{l:'Amazon',u:'https://www.amazon.com/Chip-War-Worlds-Critical-Technology/dp/1982172002'}]},
+  {id:6,  title:'蛤蟆先生去看心理師', author:'羅伯・狄保德',  year:1992, cat:'psy',    regions:['tw','uk'],              emoji:'🐸', hot:true,  desc:'用童話角色深入探索情緒與心理治療，近年台灣最熱銷心理書', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010876400'}]},
+  {id:7,  title:'Think Again',    author:'Adam Grant',        year:2021, cat:'psy',    regions:['us','uk','global'],     emoji:'🔄', hot:true,  desc:'學會「重新思考」的藝術，在快速變化的世界中保持認知彈性', links:[{l:'Amazon',u:'https://www.amazon.com/Think-Again-Power-Knowing-What/dp/1984878107'}]},
+  {id:8,  title:'納瓦爾寶典',     author:'Eric Jorgenson',    year:2020, cat:'biz',    regions:['us','tw','global'],     emoji:'🚀', hot:true,  desc:'矽谷最受尊敬創業家的財富、幸福與知識哲學精華集', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010882862'}]},
+  {id:9,  title:'長壽',           author:'David Sinclair',    year:2019, cat:'health', regions:['us','uk','global'],     emoji:'🧬', hot:true,  desc:'哈佛科學家的抗老化研究，NAD+ 與熱量限制的前沿科學', links:[{l:'Amazon',u:'https://www.amazon.com/Lifespan-Why-Age_and-Dont-Have/dp/1501191977'}]},
+  {id:10, title:'思考，快與慢',   author:'丹尼爾・康納曼',    year:2011, cat:'psy',    regions:['us','tw','uk','de','global'], emoji:'🔬', hot:false, desc:'行為經濟學奠基之作，雙系統思維架構，諾貝爾獎得主重磅著作', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010556030'}]},
+  {id:11, title:'Zero to One',    author:'Peter Thiel',       year:2014, cat:'biz',    regions:['us','tw','sg','global'], emoji:'🏗️', hot:false, desc:'矽谷頂尖創業家的反向思維，從 0 到 1 創造壟斷性商業', links:[{l:'Amazon',u:'https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296'}]},
+  {id:12, title:'格局',           author:'黃仁勳',             year:2023, cat:'lead',   regions:['tw','us'],              emoji:'🎮', hot:true,  desc:'輝達 CEO 黃仁勳的領導哲學，從邊緣求生到 AI 晶片霸主的歷程', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010974000'}]},
+  {id:13, title:'超級學習者',     author:'Scott Young',       year:2019, cat:'psy',    regions:['us','tw','global'],     emoji:'📚', hot:false, desc:'MIT 四年課程一年學完的超效學習法，費曼技巧與深度學習策略', links:[{l:'Amazon',u:'https://www.amazon.com/Ultralearning-Master-Outsider-Skills-Compete/dp/006285268X'}]},
+  {id:14, title:'活出意義來',     author:'維克多・弗蘭克',    year:1946, cat:'psy',    regions:['us','tw','de','global'], emoji:'✨', hot:false, desc:'集中營倖存者的生命意義探索，意義治療法的核心著作', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010580706'}]},
+  {id:15, title:'AI 世代的領導',  author:'Ethan Mollick',     year:2024, cat:'ai',     regions:['us','uk','global'],     emoji:'🤖', hot:true,  desc:'華頓商學院教授解析 AI 工具如何改變工作、學習與組織', links:[{l:'Amazon',u:'https://www.amazon.com/Co-Intelligence-Living-Working-ChatGPT/dp/059371659X'}]},
+  {id:16, title:'影響力',         author:'羅伯特・席爾迪尼',  year:1984, cat:'biz',    regions:['us','tw','global'],     emoji:'🎯', hot:false, desc:'六大說服原則的經典研究，行銷、談判與人際影響必讀', links:[{l:'博客來',u:'https://www.books.com.tw/products/0010753813'}]},
+  {id:17, title:'規模的規律',     author:'Geoffrey West',     year:2017, cat:'sci',    regions:['us','uk','global'],     emoji:'📐', hot:false, desc:'生物、城市、企業的規模縮放定律，複雜系統的統一理論', links:[{l:'Amazon',u:'https://www.amazon.com/Scale-Universal-Growth-Organizations-Countries/dp/1594205582'}]},
+  {id:18, title:'The Lean Startup', author:'Eric Ries',       year:2011, cat:'biz',    regions:['us','uk','sg','global'], emoji:'⚡', hot:false, desc:'精實創業方法論，MVP 驗證與持續迭代的創業聖經', links:[{l:'Amazon',u:'https://www.amazon.com/Lean-Startup-Entrepreneurs-Continuous-Innovation/dp/0307887898'}]},
+];
+
+const NOTES = [
+  {creator:'閱讀前哨站 瓦基', platform:'YouTube / 電子報', lang:'zh', type:'yt',   cat:'psy',    init:'瓦', title:'《原子習慣》5 個你沒聽過的觀念',               snip:'習慣的四個步驟：提示、渴望、回應、獎勵。最關鍵的不是意志力，而是讓好習慣的提示顯而易見、讓壞習慣的摩擦力增加。身份認同才是習慣的核心驅動。', src:'YouTube 頻道「閱讀前哨站」+ 週報', url:'https://www.youtube.com/@ReadingOutpost'},
+  {creator:'股癌 謝孟恭',     platform:'Podcast',           lang:'zh', type:'pod',  cat:'invest', init:'股', title:'《窮查理的普通常識》蒙格 100 個思維模型',       snip:'財富不是靠時間換，而是靠建立多元思維模型的決策系統。逆向思考最重要：先問什麼會讓事情失敗，再反推成功路徑。', src:'Podcast「股癌」系列，Apple Podcasts / Spotify', url:'https://podcasts.apple.com/tw/podcast/%E8%82%A1%E7%99%8C/id1500839878'},
+  {creator:'大人學 Bryan',    platform:'Podcast / 文章',    lang:'zh', type:'pod',  cat:'psy',    init:'大', title:'《思考，快與慢》在職場的應用',                  snip:'系統一快速直覺、系統二慢速理性。職場最常見錯誤是用直覺處理需要深思的決策。刻意練習「慢下來」的能力是現代職場最被忽視的技能。', src:'Podcast「大人學」+ darencademy.com 文章', url:'https://www.darencademy.com'},
+  {creator:'理科太太 Li Ke',  platform:'YouTube',           lang:'zh', type:'yt',   cat:'health', init:'理', title:'《長壽》：老化真的是一種可以治療的病？',        snip:'哈佛辛克萊教授的核心論點：老化是資訊丟失造成的，而非不可逆損耗。NMN、白藜蘆醇補充搭配間歇性斷食與運動，有科學文獻支持，但仍有爭議。', src:'YouTube 頻道「理科太太」科普影片', url:'https://www.youtube.com/@likeTaiTai'},
+  {creator:'矽谷阿雅',        platform:'YouTube / 書籍',    lang:'zh', type:'yt',   cat:'ai',     init:'阿', title:'AI 時代你的不可取代性在哪裡？',                 snip:'AI 最難複製的是跨領域整合、真實人際判斷力與情境理解。「提示工程」是入門，但更深的是：知道什麼時候不信任 AI。', src:'YouTube 頻道「矽谷阿雅」', url:'https://www.youtube.com/@siliconvalleyaya'},
+  {creator:'Tim Ferriss',    platform:'Podcast / Blog',    lang:'en', type:'pod',  cat:'biz',    init:'TF', title:'Tools of Titans: What the Best Do Differently', snip:'500 位世界頂尖人士的共同習慣：每日冥想、感恩日記、大量閱讀。成功不是偶然，而是刻意設計的系統。Ferriss 特別推薦《活出意義來》為所有人必讀。', src:'The Tim Ferriss Show Podcast + blog.tim.blog', url:'https://tim.blog/podcast'},
+  {creator:'Morgan Housel',  platform:'部落格 / 書籍',     lang:'en', type:'blog', cat:'invest', init:'MH', title:'The Psychology of Money — 20 Flawed Beliefs',   snip:'金錢決策本質上是心理學問題，不是數學問題。行為比知識更重要：一個平凡的投資者若能保持理性，勝過高智商但情緒化的專家。時間是唯一真正的優勢。', src:'Collaborative Fund Blog，collab.fund', url:'https://collabfund.com/blog'},
+  {creator:'Ali Abdaal',     platform:'YouTube / Newsletter', lang:'en', type:'yt', cat:'psy',   init:'AA', title:'Feel-Good Productivity: The Science of Sustainable Work', snip:'生產力的核心不是自律與懲罰，而是正向情緒。三大驅動力：遊戲化（讓工作有趣）、探索（保持好奇）、連結（找到意義）。倦怠是信號，不是弱點。', src:'YouTube 頻道 Ali Abdaal + 電子報', url:'https://aliabdaal.com'},
+  {creator:'Naval Ravikant', platform:'Podcast / Twitter', lang:'en', type:'pod',  cat:'biz',    init:'NR', title:'How to Get Rich (Without Getting Lucky)',        snip:'財富靠的是建立槓桿：知識型槓桿（寫作、軟體、媒體）可以無限複製。找到特定知識——只有你才能做到的事。持續學習比努力工作更關鍵。', src:'Naval Podcast + nav.al 網站', url:'https://nav.al'},
+  {creator:'James Clear',   platform:'電子報 / 網站',      lang:'en', type:'blog', cat:'psy',    init:'JC', title:'3-2-1 Newsletter: Habits, Decisions, and Life',  snip:'每週發送 3 個觀念、2 句引言、1 個問題。核心理念：你每次的行動都是對「我是什麼人」的投票。想改變習慣，先改變你對自己的認同。', src:'jamesclear.com 電子報，已累積 250 萬訂閱者', url:'https://jamesclear.com/3-2-1'},
+  {creator:'Farnam Street',  platform:'部落格 / Podcast',  lang:'en', type:'blog', cat:'biz',    init:'FS', title:'Mental Models: The Ultimate Guide',              snip:'思維模型是跨學科決策的工具箱。最重要的是「第一性原理」：把問題拆解到最基本的事實再重新建構。蒙格的清單涵蓋物理、生物、心理、統計。', src:'fs.blog 文章系列 + The Knowledge Project Podcast', url:'https://fs.blog/mental-models'},
+  {creator:'好葉 BetterLeaf', platform:'YouTube',          lang:'zh', type:'yt',   cat:'psy',    init:'好', title:'《被討厭的勇氣》課題分離的實踐方法',             snip:'阿德勒最核心的觀念：別人怎麼看你是他的課題，你怎麼活是你的課題，兩者不要混淆。所有的煩惱都來自人際關係，解法也在人際關係中。', src:'YouTube 頻道「好葉 BetterLeaf」動畫書評', url:'https://www.youtube.com/@BetterLeaf'},
+  {creator:'Andrew Huberman', platform:'Podcast',          lang:'en', type:'pod',  cat:'health', init:'AH', title:'The Science of Longevity: Exercise, Sleep & Light', snip:'睡眠是最強大的長壽工具，早晨光照設定生理時鐘至關重要。有氧運動的延壽效果超越任何補充劑。心率變異度是健康狀態的關鍵指標。', src:'Huberman Lab Podcast，hubermanlab.com', url:'https://www.hubermanlab.com'},
+  {creator:'孫治華 閱讀人',   platform:'部落格 / 社群',    lang:'zh', type:'blog', cat:'psy',    init:'閱', title:'《超級學習者》費曼技巧完整實踐指南',             snip:'Scott Young 學習方法核心：直接測試（不要只是閱讀）、費曼技巧（用最簡單的語言解釋最複雜的概念）、鑽孔（找到不懂的點就鑽進去）。', src:'閱讀人 Facebook 社群 + readingoutpost.com', url:'https://www.facebook.com/readingoutpost'},
+  {creator:'宿霧讀書',        platform:'部落格 / 電子報',  lang:'zh', type:'blog', cat:'hist',   init:'宿', title:'《人類大歷史》：農業革命是個騙局？',             snip:'哈拉瑞最顛覆的論點：農業革命讓人類更多，卻讓個體更痛苦。小麥「馴化」了人類，而不是人類馴化小麥。虛構故事（宗教、貨幣、國家）是智人成功的秘密。', src:'Substack 電子報「宿霧讀書」', url:'https://substack.com'},
+];
+
+let selCat = 'all', selNote = 'all';
+let saved = new Set(JSON.parse(localStorage.getItem('kh_saved') || '[]'));
+
+function savePersist() {
+  localStorage.setItem('kh_saved', JSON.stringify([...saved]));
+  document.getElementById('saved-count').textContent = saved.size;
+}
+
+function sw(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function toggleYr() {
+  document.getElementById('custom-yr').style.display =
+    document.getElementById('f-time').value === 'custom' ? '' : 'none';
+}
+
+function togCat(el, cat) {
+  document.querySelectorAll('#cat-tags .tag').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+  selCat = cat;
+}
+
+function togNote(el, cat) {
+  document.querySelectorAll('#note-tags .tag').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+  selNote = cat;
+}
+
+function getRange() {
+  const t = document.getElementById('f-time').value, now = 2025;
+  if (t === '1m')  return [now, now];
+  if (t === '1y')  return [now - 1, now];
+  if (t === '3y')  return [now - 3, now];
+  if (t === '5y')  return [now - 5, now];
+  if (t === '10y') return [now - 10, now];
+  if (t === 'all') return [0, now];
+  const a = parseInt(document.getElementById('y-from').value) || 0;
+  const b = parseInt(document.getElementById('y-to').value)   || now;
+  return [a, b];
+}
+
+function toggleSave(id) {
+  if (saved.has(id)) saved.delete(id); else saved.add(id);
+  savePersist();
+  document.querySelectorAll('.sv-' + id).forEach(btn => {
+    btn.innerHTML = saved.has(id)
+      ? '<i class="ti ti-bookmark" style="color:var(--mc-purple-t)"></i>'
+      : '<i class="ti ti-bookmark"></i>';
+  });
+  renderSaved();
+}
+
+function catBadge(cat) {
+  const m = MC[cat] || MC.psy;
+  return `<span class="badge" style="background:${m.bg};color:${m.tc};border-color:${m.bc}">${CAT_LABELS[cat] || cat}</span>`;
+}
+
+function bookCard(b) {
+  const m = MC[b.cat] || MC.psy;
+  const links = b.links.map(k =>
+    `<a class="lnk" href="${k.u}" target="_blank" rel="noopener">${k.l} <i class="ti ti-external-link" style="font-size:10px"></i></a>`
+  ).join('');
+  const isSaved = saved.has(b.id);
+  return `<div class="card">
+    <div class="brow">
+      <div class="cover" style="background:${m.bg};border-color:${m.bc}">${b.emoji}</div>
+      <div class="binfo">
+        <div class="btitle">${b.title}</div>
+        <div class="bauth">${b.author}・${b.year}</div>
+        <div class="bdesc">${b.desc}</div>
+        <div class="bmeta">
+          ${b.hot ? '<span class="badge b-hot"><i class="ti ti-flame" style="font-size:10px"></i> 熱門</span>' : ''}
+          ${catBadge(b.cat)}
+          <span class="badge b-reg">${b.regions.map(r => REGION_NAMES[r]).join('・')}</span>
+          <span class="badge b-yr">${b.year}</span>
+        </div>
+        <div class="lnkrow">
+          ${links}
+          <button class="lnk sv-${b.id}" onclick="toggleSave(${b.id})" title="收藏書籍">
+            <i class="ti ti-bookmark" ${isSaved ? 'style="color:var(--mc-purple-t)"' : ''}></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSaved() {
+  const r = document.getElementById('saved-results');
+  const items = BOOKS.filter(b => saved.has(b.id));
+  r.innerHTML = items.length
+    ? items.map(b => bookCard(b)).join('')
+    : '<div class="empty"><i class="ti ti-bookmark"></i>尚未收藏任何書籍</div>';
+}
+
+function searchBooks() {
+  const reg = document.getElementById('f-region').value;
+  const [yA, yB] = getRange();
+  const res = document.getElementById('book-results');
+  const cnt = document.getElementById('book-count');
+  res.innerHTML = '<div class="empty"><i class="ti ti-loader"></i>搜尋中...</div>';
+  setTimeout(() => {
+    const f = BOOKS.filter(b => {
+      if (reg !== 'all' && !b.regions.includes(reg)) return false;
+      if (b.year < yA || b.year > yB) return false;
+      if (selCat !== 'all' && b.cat !== selCat) return false;
+      return true;
+    });
+    cnt.textContent = f.length ? `找到 ${f.length} 本書籍` : '';
+    res.innerHTML = f.length
+      ? f.map(b => bookCard(b)).join('')
+      : '<div class="empty"><i class="ti ti-books"></i>找不到符合條件的書籍，試試調整篩選條件</div>';
+  }, 250);
+}
+
+function loadNotes() {
+  const type = document.getElementById('f-ntype').value;
+  const lang = document.getElementById('f-lang').value;
+  const res  = document.getElementById('note-results');
+  const cnt  = document.getElementById('note-count');
+  res.innerHTML = '<div class="empty">載入中...</div>';
+  setTimeout(() => {
+    const f = NOTES.filter(n => {
+      if (type !== 'all' && n.type !== type) return false;
+      if (lang !== 'all' && n.lang !== lang) return false;
+      if (selNote !== 'all' && n.cat !== selNote) return false;
+      return true;
+    });
+    cnt.textContent = f.length ? `找到 ${f.length} 篇筆記` : '';
+    const typeLabel = { yt:'YouTube', pod:'Podcast', blog:'文章/電子報' };
+    res.innerHTML = f.length ? f.map((n, i) => {
+      const mc = CREATOR_MC[i % CREATOR_MC.length];
+      const cm = MC[n.cat] || MC.psy;
+      return `<div class="ncard">
+        <div class="ntop">
+          <div class="av" style="background:${mc.bg};color:${mc.tc};border-color:${mc.bc}">${n.init}</div>
+          <div>
+            <div class="cname">${n.creator}</div>
+            <div class="cmeta">
+              <span class="ptype" style="background:${cm.bg};color:${cm.tc};border-color:${cm.bc}">${typeLabel[n.type] || n.type}</span>
+              <span>${n.lang === 'zh' ? '中文' : '英文'}</span>
+            </div>
+          </div>
+        </div>
+        <div class="ntitle">${n.title}</div>
+        <div class="nsnip">${n.snip}</div>
+        <div class="nsrc">
+          <i class="ti ti-link" style="font-size:11px"></i>
+          <a class="lnk" href="${n.url}" target="_blank" rel="noopener">${n.src}</a>
+        </div>
+      </div>`;
+    }).join('') : '<div class="empty">找不到符合條件的筆記</div>';
+  }, 250);
+}
+
+function quickBook(name) {
+  document.getElementById('ai-book-input').value = name;
+  doAiSummary();
+}
+
+async function doAiSummary() {
+  const name = document.getElementById('ai-book-input').value.trim();
+  if (!name) return;
+  const out = document.getElementById('ai-output');
+  out.innerHTML = `<div class="ai-box"><div class="ai-label"><i class="ti ti-sparkles"></i> 正在生成《${name}》書摘...</div><div class="ai-text" style="color:var(--text-muted);font-style:italic">分析中，請稍候 10-20 秒...</div></div>`;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `請用繁體中文，為書籍《${name}》生成一份簡潔書摘，格式如下（純文字，不用 markdown 符號）：
+
+【核心主張】
+（1-2句話說明本書最重要的論點）
+
+【5大重點】
+1. 
+2. 
+3. 
+4. 
+5. 
+
+【最適合的讀者】
+（列出 2-3 類最適合的讀者）
+
+【一句話金句】
+（書中或關於本書最值得記住的一句話）
+
+【延伸閱讀】
+（3本相似的書，格式：《書名》- 作者）
+
+若不確定此書內容，請誠實說明。`
+        }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.[0]?.text || '無法生成書摘，請稍後再試。';
+    out.innerHTML = `<div class="ai-box">
+      <div class="ai-label"><i class="ti ti-sparkles"></i> AI 書摘：《${name}》</div>
+      <div class="ai-text">${text}</div>
+    </div>`;
+  } catch (e) {
+    out.innerHTML = `<div class="ai-box"><div class="ai-text" style="color:#c0392b">生成失敗，請檢查網路後重試。</div></div>`;
+  }
+}
+
+document.getElementById('saved-count').textContent = saved.size;
+searchBooks();
+loadNotes();
+renderSaved();
+</script>
+</body>
+</html>
